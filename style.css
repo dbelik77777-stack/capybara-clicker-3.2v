@@ -1,0 +1,419 @@
+
+
+body {
+    background-color: black;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 400px;
+    height: 600px;
+    background: linear-gradient(180deg, rgb(84, 229, 0), rgb(119, 119, 184));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.capy1 {
+    height: 400px;
+}
+
+#tapArea{
+    position: relative;
+    overflow: hidden;
+}
+
+h5 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    bottom: -100px;
+    animation: anim linear 3s normal;
+}
+
+
+@keyframes anim{
+    0%{
+        bottom: -100px;
+    }
+    100%{
+    bottom: 590px;
+    }
+}
+
+@media(max-width:390px){
+    .container{
+        background-color: rgb(255, 255, 255);
+        max-width: 340px;
+    }
+    .flex-item{
+        width: 100%;
+    }
+    .flex{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .title{
+text-align: center;
+    }
+
+  .container{
+        order: 1;
+    }
+
+    h3{
+        order: 2;
+    }
+
+    span{
+        order: 3;
+    }
+
+
+}
+
+.shopItem{
+    width: 90%;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 5px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.shopItem p{
+    margin: 3px;
+}
+
+.shopItem button{
+    margin-top: 5px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+
+.shopItem button:hover{
+    background-color: rgb(40,40,40);
+}
+
+.alertik{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 400px;
+    height: 400px;
+    background-color: rgb(63, 255, 124);
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    z-index: 99;
+
+    overflow-y: auto; /* 🔥 головне */
+    padding: 10px;
+}
+
+.alertik h1{
+    margin: 5px;
+}
+
+.delet{
+    margin-top: 10px;
+    width: 80px;
+    height: 30px;
+    border-radius: 6px;
+    border: none;
+    background-color: black;
+    color: white;
+}
+
+.money{
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    animation: boom 1s ease-out forwards;
+    z-index: 9999;
+}
+
+.money.minus{
+    color: red;
+    font-weight: bold;
+}
+
+@keyframes boom{
+    0%{
+        opacity: 1;
+        transform: translate(0,0) scale(1);
+    }
+    100%{
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(2);
+    }
+}
+
+.shop{
+    margin: 10px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+
+    background: linear-gradient(45deg, #00ff88, #00aaff);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+
+    transition: all 0.2s ease;
+}
+
+/* hover ефект */
+.shop:hover{
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* натиск */
+.shop:active{
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+/* легке світіння */
+.shop::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    top: 0;
+    left: 0;
+    background: rgba(255,255,255,0.2);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.shop:hover::after{
+    opacity: 1;
+}
+
+/* 🔥 САМО ВІКНО МАГАЗИНУ */
+.alertik{
+    background: linear-gradient(180deg, #3fff7c, #1fa34a);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 3px solid rgba(255,255,255,0.3);
+
+    animation: shopOpen 0.3s ease;
+}
+
+@keyframes shopOpen{
+    0%{
+        transform: translateX(-50%) scale(0.7);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* 🧾 ЗАГОЛОВОК */
+.alertik h1{
+    font-size: 28px;
+    color: white;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* 📦 КАРТКИ ТОВАРІВ */
+.shopItem{
+    width: 95%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.2), rgba(255,255,255,0.1));
+    border-radius: 15px;
+    padding: 10px;
+    margin: 6px 0;
+
+    backdrop-filter: blur(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+    transition: all 0.2s ease;
+}
+
+/* hover на карточці */
+.shopItem:hover{
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* ✨ ТЕКСТ ВСЕРЕДИНІ */
+.shopItem p{
+    margin: 3px;
+    font-weight: bold;
+    color: white;
+
+    text-shadow: 0 0 5px rgba(0,0,0,0.6);
+}
+
+/* 🟢 КНОПКИ КУПИТИ */
+.shopItem button{
+    margin-top: 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+
+    background: linear-gradient(45deg, #00ff88, #00cc66);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+
+    transition: all 0.2s ease;
+}
+
+.shopItem button:hover{
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #00ffcc, #00ff88);
+}
+
+.shopItem button:active{
+    transform: scale(0.9);
+}
+
+/* ❌ КНОПКА ВИХОДУ */
+.delet{
+    margin-top: 10px;
+    width: 100px;
+    height: 35px;
+
+    border-radius: 10px;
+    border: none;
+
+    background: linear-gradient(45deg, #ff4d4d, #990000);
+    color: white;
+    font-weight: bold;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: 0.2s;
+}
+
+.delet:hover{
+    transform: scale(1.1);
+}
+
+.delet:active{
+    transform: scale(0.9);
+}
+
+/* 🏆 ЗАГОЛОВОК (Capybara_clicker) */
+h3{
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 5px #000,
+        0 0 10px #00ff88,
+        0 0 20px #00ccff;
+
+    margin: 10px 0;
+
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow{
+    0%{
+        text-shadow:
+            0 0 5px #000,
+            0 0 10px #00ff88,
+            0 0 20px #00ccff;
+    }
+    100%{
+        text-shadow:
+            0 0 10px #000,
+            0 0 20px #00ffcc,
+            0 0 30px #00aaff;
+    }
+}
+
+
+/* 💰 РАХУНОК (рахунок: 123) */
+#spanCount{
+    font-size: 20px;
+    font-weight: bold;
+
+    color: #ffffff;
+
+    padding: 8px 15px;
+    border-radius: 12px;
+
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+
+    text-shadow:
+        0 0 5px #000,
+        0 0 10px #00ff88;
+
+    margin-bottom: 10px;
+
+    transition: all 0.2s ease;
+}
+
+/* 🔥 легкий пульс при оновленні */
+#spanCount:hover{
+    transform: scale(1.05);
+}
+
+
+/* 🔢 ЦИФРИ ВСЕРЕДИНІ (додатковий ефект через spanCount) */
+#spanCount{
+    color: white;
+
+    text-shadow:
+        0 0 5px #000,
+        0 0 10px #00ff88,
+        0 0 20px #00ffaa;
+}
+
+/* ✨ якщо хочеш щоб цифри більше світились */
+#spanCount{
+    animation: moneyGlow 2s infinite alternate;
+}
+
+@keyframes moneyGlow{
+    0%{
+        text-shadow:
+            0 0 5px #000,
+            0 0 10px #00ff88;
+    }
+    100%{
+        text-shadow:
+            0 0 10px #000,
+            0 0 20px #00ffcc,
+            0 0 30px #00ffaa;
+    }
+}
+
+.shop{
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{ box-shadow: 0 0 0 rgba(0,255,136,0.5); }
+    50%{ box-shadow: 0 0 15px rgba(0,255,136,0.8); }
+    100%{ box-shadow: 0 0 0 rgba(0,255,136,0.5); }
+}
